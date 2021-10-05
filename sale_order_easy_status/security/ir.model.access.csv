@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_easy_state,access_easy_state user,sale_order_easy_status.model_easy_state,base.group_user,1,0,0,0
+access_easy_sate_manager,access_easy_state manager,sale_order_easy_status.model_easy_state,sales_team.group_sale_manager,1,1,1,1

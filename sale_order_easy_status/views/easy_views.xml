@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="easy_state_search_view" model="ir.ui.view">
+        <field name="name">easy.state.search</field>
+        <field name="model">easy.state</field>
+        <field name="arch" type="xml">
+            <search string="Easy States">
+                <field name="state"/>
+                <field name="easy_sate"/>
+                <group expand="0" string="Group By">
+                    <filter string="Model" name="groupby_model" domain="[]" context="{'group_by': 'model'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="easy_state_form_view" model="ir.ui.view">
+        <field name="name">easy.state.form</field>
+        <field name="model">easy.state</field>
+        <field name="arch" type="xml">
+            <form class="oe_form_configuration">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <group>
+                        <field name="model"/>
+                    </group>
+                    <group>
+                        <field name="state"/>
+                        <field name="easy_sate"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="easy_state_list_view" model="ir.ui.view">
+        <field name="name">easy.state.list</field>
+        <field name="model">easy.state</field>
+        <field name="arch" type="xml">
+            <tree string="Easy States">
+                <field name="model"/>
+                <field name="state"/>
+                <field name="easy_sate"/>
+            </tree>
+        </field>
+    </record>
+    <record id="easy_state_action_form" model="ir.actions.act_window">
+        <field name="name">Easy States</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">easy.state</field>
+        <field name="view_type">form</field>
+        <field name="search_view_id" ref="easy_state_search_view"/>
+        <field name="view_id" ref="easy_state_list_view"/>
+    </record>
+    <menuitem parent="base.next_id_2" name="Easy states"
+        id="menu_easy_states" action="easy_state_action_form" sequence="99"/>
+</odoo>
